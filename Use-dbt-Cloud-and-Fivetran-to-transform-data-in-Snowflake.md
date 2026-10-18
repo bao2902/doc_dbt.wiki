@@ -1,6 +1,6 @@
 # Architecture
 
-![image](https://github.com/user-attachments/assets/3dbdb67a-4306-4a3b-bf40-8f4ffbe051be)
+<img alt="image" src="https://github.com/user-attachments/assets/013df142-b278-4d8d-9d77-5753df1152fc" />
 
 # Concepts
 
@@ -34,8 +34,6 @@ Job is a configured, repeatable set of dbt commands (such as dbt run, dbt test, 
 * Where dbt Studio is used for interactive ad-hoc development, a Job represents your automated production or continuous integration (CI) pipeline.
 
 # Use dbt Cloud to transform data in Snowflake
-
-![image](https://github.com/user-attachments/assets/eb135969-47c1-4294-bad5-bee492ad53f2)
 
 ## Create GitHub Integration
 
@@ -149,11 +147,7 @@ Orchestration > Jobs
 
 Check Snowflake to see the “DIMDELIVERY_DBT_FIVETRAN” table created. The table is the same name as the “dimDelivery_DBT_FiveTran.sql” dbt model above.
 
-![image](https://github.com/user-attachments/assets/7a5add45-00be-43c7-9327-3eca338a4269)
-
 # Use Fivetran Cloud to orchestrate dbt job
-
-![image](https://github.com/user-attachments/assets/9c5d1145-41a0-475b-a647-a83709904259)
 
 ## Add dbt Cloud project to Fivetran
 
@@ -211,7 +205,5 @@ Fivetran > Transformations > job_1
 ## Check Snowflake
 
 Check Snowflake to see the “DIMDELIVERY_DBT_FIVETRAN_1” table created. The table is the same name as the “dimDelivery_DBT_FiveTran_1.sql” dbt model above.
-
-<img alt="image" src="https://github.com/user-attachments/assets/e932ff3e-d12a-4825-93d3-4767ac0dd49c" />
 
 
