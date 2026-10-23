@@ -127,7 +127,7 @@ Orchestration > Jobs
 ## Create dbt model
 
 **models\marts\dimDelivery_DBT_FiveTran.sql**
-
+```sql
 > {{ config(materialized='table') }}
 
 >   with source_data as (
@@ -142,7 +142,7 @@ Orchestration > Jobs
 
 >   select *
 >   from source_data
-
+```
 ## Run dbt job and check Snowflake
 
 Check Snowflake to see the “DIMDELIVERY_DBT_FIVETRAN” table created. The table is the same name as the “dimDelivery_DBT_FiveTran.sql” dbt model above.
@@ -182,7 +182,7 @@ Orchestrate job > job_1 (dbt job create above)
 ## Create another dbt model
 
 **models\marts\dimDelivery_DBT_FiveTran_1.sql**
-
+```sql
 > {{ config(materialized='table') }}
 
 >   with source_data as (
@@ -197,7 +197,7 @@ Orchestrate job > job_1 (dbt job create above)
 
 >   select *
 >   from source_data
-
+```
 ## Run Fivetran transformation and check Snowflake
 
 Fivetran > Transformations > job_1
