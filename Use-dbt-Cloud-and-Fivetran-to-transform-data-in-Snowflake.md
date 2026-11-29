@@ -58,19 +58,19 @@ dbt_project_1/
 
 # Use dbt Cloud to transform data in Snowflake
 
-## Create GitHub Integration
+## Create dbt Cloud GitHub Integration
 
 Account Settings > Personal profile > Linked accounts > GitHub > Configure integration in GitHub
 
 * You have connected the dbt GitHub app to the following accounts: bao2902
 
-## Create Service Token
+## Create dbt Cloud Service Token
 
 Bao's dbt Cloud Account (70471823518542) > Account Settings > API tokens > Service tokens > Create service token
 
 * ServiceTokenTest2: dbtc_QV-g7OoESE•••••••••••••••
 
-## Create Snowflake Connection
+## Create dbt Cloud Snowflake Connection
 
 Account Settings > Connections
 
@@ -89,7 +89,7 @@ Account Settings > Connections
 * Role: TRANSFORMER_DEV
 * Warehouse: COMPUTE_WH
 
-## Create Deployment Profile
+## Create dbt Cloud Deployment Profile
 
 Profile name: dbt_project_1_snowflake_profile
 
@@ -115,7 +115,7 @@ Profile name: dbt_project_1_snowflake_profile
 * Database: ELS_SOURCE_SYSTEMS_DB_DEV
 * Warehouse: COMPUTE_WH
 
-## Create Deployment Environment
+## Create dbt Cloud Deployment Environment
 
 Orchestration > Environments
 
@@ -125,7 +125,7 @@ Orchestration > Environments
 * dbt version: v1 Latest
 * Connection profiles: dbt_project_1_snowflake_profile
 
-## Create Project
+## Create dbt Cloud Project
 
 Bao's dbt Cloud Account > Account Settings > Projects
 
@@ -134,7 +134,7 @@ Bao's dbt Cloud Account > Account Settings > Projects
 * Development connection: SnowflakeConnection
 * Profiles: dbt_project_1_snowflake_profile
 
-## Create Job
+## Create dbt Cloud Job
 
 Orchestration > Jobs
 
