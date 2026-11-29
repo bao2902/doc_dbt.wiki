@@ -33,6 +33,29 @@ Project is the top-level container that ties together your Git repository (the S
 Job is a configured, repeatable set of dbt commands (such as dbt run, dbt test, or dbt build) executed within a specific Deployment Environment.
 * Where dbt Studio is used for interactive ad-hoc development, a Job represents your automated production or continuous integration (CI) pipeline.
 
+# Create dbt project in GitHub
+
+https://github.com/bao2902/dbt_project_1
+
+## File Structure
+
+```text
+dbt_project_1/
+├── models/
+│   ├── marts/
+│   │   ├── hesidw_fact_category_edition_joined.sql   # Mart model joining category, edition, program, and delivery data
+│   │   └── hesidw_fact_category_edition_joined.yml   # Documentation and data tests for the mart model
+│   └── staging/
+│       ├── __sources.yml                             # Source definitions pointing to Snowflake tables
+│       ├── hesidw_dim_delivery.sql                   # Staging model for delivery dimension records
+│       ├── hesidw_dim_program.sql                    # Staging model for program dimension records
+│       ├── hesidw_fact_test_taking_category.sql      # Staging model for category-level test-taking facts
+│       └── hesidw_fact_test_taking_edition.sql       # Staging model for edition-level test-taking facts
+├── dbt_project.yml                                   # Core dbt project configuration and materialization defaults
+├── package-lock.yml                                  # Lockfile recording exact installed package versions
+└── packages.yml                                      # Lists external dbt packages to install via dbt deps
+```
+
 # Use dbt Cloud to transform data in Snowflake
 
 ## Create GitHub Integration
@@ -124,28 +147,28 @@ Orchestration > Jobs
 
 * Commands: dbt build
 
-## Create dbt model
+## Run dbt Cloud job
 
-**models\marts\dimDelivery_DBT_FiveTran.sql**
-```sql
-> {{ config(materialized='table') }}
+| Field / Step | Value / Details |
+| :--- | :--- |
+| **Status** | Success |
+| **Run ID** | `#70471908633699` |
+| **Environment** | `dev_environment` |
+| **Job** | `dbt_project_1_cloud_job` |
+| **dbt Version** | `v1 Latest` |
+| **Timestamp** | Nov 28, 2026, 3:16 PM GMT+7 – Nov 28, 2026, 3:16 PM GMT+7 |
+| **Duration** | 24s |
+| **Commit / Reference** | `#7575843` |
+| **Triggered By** | `ServiceTokenTest2` / `70471823454545` |
+| **Time in Queue** | Prep time 2s |
 
->   with source_data as (
->       select 
->         "DeliveryKey" as delivery_key,
->         "Description" as description,
->         "SessionID" as session_id,
->         "PkgExecutionkey" as pkg_execution_key,
->         upper("Description") as new_description
->       from ELS_SOURCE_SYSTEMS_DB_DEV."dbo"."dimDelivery"
->   )
+### Run Steps
 
->   select *
->   from source_data
+* **Clone git repository:** 0s (Success)
+* **Create profile from connection `SnowflakeConnection`:** 0s (Success)
+* **Invoke `dbt deps`:** 5s (Success)
+* **Invoke `dbt build`:** 16s (Success)
 ```
-## Run dbt job and check Snowflake
-
-Check Snowflake to see the “DIMDELIVERY_DBT_FIVETRAN” table created. The table is the same name as the “dimDelivery_DBT_FiveTran.sql” dbt model above.
 
 # Use Fivetran Cloud to orchestrate dbt job
 
