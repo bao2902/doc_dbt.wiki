@@ -54,7 +54,7 @@ Account Settings > Connections
 * Type: Snowflake
 * Connection name: SnowflakeConnection
 * Account: GWEKWZX-CZ48845
-* Database: FIVETRAN_TRIALS_PROD_DB
+* Database: ELS_SOURCE_SYSTEMS_DB_DEV
 * Warehouse: COMPUTE_WH
 
 **Credentials**
@@ -68,14 +68,14 @@ Account Settings > Connections
 
 ## Create Deployment Profile
 
-Profile name: profile_1
+Profile name: dbt_project_1_snowflake_profile
 
 **Connection details**
 
 * Connection: SnowflakeConnection
 * Account: GWEKWZX-CZ48845
 * Role: TRANSFORMER_DEV
-* Database: FIVETRAN_TRIALS_PROD_DB
+* Database: ELS_SOURCE_SYSTEMS_DB_DEV
 * Warehouse: COMPUTE_WH
 
 **Deployment credentials**
@@ -84,32 +84,32 @@ Profile name: profile_1
 * Username: dbt_service_user
 * Private key: •••••••••••••••
 * Private key passphrase: •••••••••••••••
-* Schema: dbt_nguyenvietb
+* Schema: SRC_NHE_INSIGHTS
 
 **Connection overrides**
 
 * Role: TRANSFORMER_DEV
-* Database: FIVETRAN_TRIALS_PROD_DB
+* Database: ELS_SOURCE_SYSTEMS_DB_DEV
 * Warehouse: COMPUTE_WH
 
 ## Create Deployment Environment
 
 Orchestration > Environments
 
-* Environment name: environment_1
+* Environment name: dev_environment
 * Environment type: deployment
 * Set deployment type: General
 * dbt version: v1 Latest
-* Connection profiles: profile_1
+* Connection profiles: dbt_project_1_snowflake_profile
 
 ## Create Project
 
 Bao's dbt Cloud Account > Account Settings > Projects
 
 * Project name: Project_1
-* Repository: git://github.com/bao2902/dbt_project.git
+* Repository: git://github.com/bao2902/dbt_project_1.git
 * Development connection: SnowflakeConnection
-* Profiles: profile_1
+* Profiles: dbt_project_1_snowflake_profile
 
 ## Create Job
 
@@ -117,8 +117,8 @@ Orchestration > Jobs
 
 **Job settings**
 
-* Job name: job_1
-* Environment: environment_1
+* Job name: dbt_project_1_cloud_job
+* Environment: dev_environment
 
 **Execution settings**
 
@@ -137,7 +137,7 @@ Orchestration > Jobs
 >         "SessionID" as session_id,
 >         "PkgExecutionkey" as pkg_execution_key,
 >         upper("Description") as new_description
->       from FIVETRAN_TRIALS_PROD_DB."dbo"."dimDelivery"
+>       from ELS_SOURCE_SYSTEMS_DB_DEV."dbo"."dimDelivery"
 >   )
 
 >   select *
@@ -175,9 +175,9 @@ Fivetran > Transformations > Add transformation
 * Select a destination: snowflake_destination
 * Select project type: dbt Cloud
 
-Orchestrate job > job_1 (dbt job create above)
+Orchestrate job > dbt_project_1_cloud_job (dbt job create above)
 
-* Transformation name: job_1
+* Transformation name: dbt_project_1_cloud_job
 
 ## Create another dbt model
 
@@ -192,7 +192,7 @@ Orchestrate job > job_1 (dbt job create above)
 >         "SessionID" as session_id,
 >         "PkgExecutionkey" as pkg_execution_key,
 >         upper("Description") as new_description
->       from FIVETRAN_TRIALS_PROD_DB."dbo"."dimDelivery"
+>       from ELS_SOURCE_SYSTEMS_DB_DEV."dbo"."dimDelivery"
 >   )
 
 >   select *
@@ -200,7 +200,7 @@ Orchestrate job > job_1 (dbt job create above)
 ```
 ## Run Fivetran transformation and check Snowflake
 
-Fivetran > Transformations > job_1
+Fivetran > Transformations > dbt_project_1_cloud_job
 
 ## Check Snowflake
 
