@@ -201,31 +201,83 @@ Orchestrate job > dbt_project_1_cloud_job (dbt job create above)
 
 * Transformation name: dbt_project_1_cloud_job
 
-## Create another dbt model
+## Run Fivetran transformation with dbt Cloud job
 
-**models\marts\dimDelivery_DBT_FiveTran_1.sql**
-```sql
-> {{ config(materialized='table') }}
+### Execution Overview
 
->   with source_data as (
->       select 
->         "DeliveryKey" as delivery_key,
->         "Description" as description,
->         "SessionID" as session_id,
->         "PkgExecutionkey" as pkg_execution_key,
->         upper("Description") as new_description
->       from ELS_SOURCE_SYSTEMS_DB_DEV."dbo"."dimDelivery"
->   )
+| Detail | Value |
+| :--- | :--- |
+| **Job Name** | `dbt_project_1_cloud_job` |
+| **Destination** | `snowflake_destination` (`SnowflakeConnection`) |
+| **Git Commit** | `7575843ca9f97b8eb62e7cf7ebb7a63118f28060` (default branch) |
+| **Package Installed** | `dbt-labs/dbt_utils` (`v1.4.1`) |
+| **Discovered Resources** | 5 models, 5 data tests, 4 sources, 688 macros |
+| **Concurrency / Target** | 4 threads (`target='default'`) |
+| **Target Schema** | `SRC_NHE_INSIGHTS` |
+| **dbt Build Duration** | `4.13s` (1 table model, 4 view models, 5 data tests) |
+| **Final Result** | `PASS=10`, `WARN=0`, `ERROR=0`, `SKIP=0`, `NO-OP=0`, `REUSED=0`, `TOTAL=10` |
 
->   select *
->   from source_data
+### Models Built
+
+| # | Object | Type | Status & Duration |
+| :--- | :--- | :--- | :--- |
+| 1 | `SRC_NHE_INSIGHTS.hesidw_dim_delivery` | View | `SUCCESS 1` in `0.45s` |
+| 2 | `SRC_NHE_INSIGHTS.hesidw_dim_program` | View | `SUCCESS 1` in `0.75s` |
+| 3 | `SRC_NHE_INSIGHTS.hesidw_fact_test_taking_category` | View | `SUCCESS 1` in `0.76s` |
+| 4 | `SRC_NHE_INSIGHTS.hesidw_fact_test_taking_edition` | View | `SUCCESS 1` in `0.77s` |
+| 5 | `SRC_NHE_INSIGHTS.hesidw_fact_category_edition_joined` | Table | `SUCCESS 13000` in `1.32s` |
+
+### Data Tests Executed
+
+| # | Test Name | Status & Duration |
+| :--- | :--- | :--- |
+| 6 | `not_null_hesidw_fact_category_edition_joined_category_key` | `PASS` in `0.26s` |
+| 7 | `not_null_hesidw_fact_category_edition_joined_delivery_key` | `PASS` in `0.28s` |
+| 8 | `not_null_hesidw_fact_category_edition_joined_edition_key` | `PASS` in `0.27s` |
+| 9 | `not_null_hesidw_fact_category_edition_joined_program_key` | `PASS` in `0.51s` |
+| 10 | `not_null_hesidw_fact_category_edition_joined_test_taker_key` | `PASS` in `0.22s` |
+
+### Raw Execution Output
+
+```text
+Cloning into '/restricted-chroot/tmp/jobs/70471908633699/target'...
+Successfully cloned repository.
+Checking out default branch
+Checked out to 7575843ca9f97b8eb62e7cf7ebb7a63118f28060.
+Create profile from connection SnowflakeConnection
+08:16:34  Running dbt...
+08:16:34  State adapter: dbt-state v2.64.4 is disabled
+08:16:35  Installing dbt-labs/dbt_utils
+08:16:35  Installed from version 1.4.1
+08:16:35  Up to date!
+08:16:40  Running dbt...
+08:16:42  State adapter: dbt-state v2.64.4 is disabled
+08:16:43  Found 5 models, 5 data tests, 4 sources, 688 macros
+08:16:43  Concurrency: 4 threads (target='default')
+08:16:44  1 of 10 START sql view model SRC_NHE_INSIGHTS.hesidw_dim_delivery .............. [RUN]
+08:16:44  2 of 10 START sql view model SRC_NHE_INSIGHTS.hesidw_dim_program ............... [RUN]
+08:16:44  3 of 10 START sql view model SRC_NHE_INSIGHTS.hesidw_fact_test_taking_category . [RUN]
+08:16:44  4 of 10 START sql view model SRC_NHE_INSIGHTS.hesidw_fact_test_taking_edition .. [RUN]
+08:16:45  1 of 10 OK created sql view model SRC_NHE_INSIGHTS.hesidw_dim_delivery ......... [SUCCESS 1 in 0.45s]
+08:16:45  2 of 10 OK created sql view model SRC_NHE_INSIGHTS.hesidw_dim_program .......... [SUCCESS 1 in 0.75s]
+08:16:45  3 of 10 OK created sql view model SRC_NHE_INSIGHTS.hesidw_fact_test_taking_category [SUCCESS 1 in 0.76s]
+08:16:45  4 of 10 OK created sql view model SRC_NHE_INSIGHTS.hesidw_fact_test_taking_edition [SUCCESS 1 in 0.77s]
+08:16:45  5 of 10 START sql table model SRC_NHE_INSIGHTS.hesidw_fact_category_edition_joined [RUN]
+08:16:47  5 of 10 OK created sql table model SRC_NHE_INSIGHTS.hesidw_fact_category_edition_joined [SUCCESS 13000 in 1.32s]
+08:16:47  6 of 10 START test not_null_hesidw_fact_category_edition_joined_category_key ... [RUN]
+08:16:47  7 of 10 START test not_null_hesidw_fact_category_edition_joined_delivery_key ... [RUN]
+08:16:47  8 of 10 START test not_null_hesidw_fact_category_edition_joined_edition_key .... [RUN]
+08:16:47  9 of 10 START test not_null_hesidw_fact_category_edition_joined_program_key .... [RUN]
+08:16:47  6 of 10 PASS not_null_hesidw_fact_category_edition_joined_category_key ......... [PASS in 0.26s]
+08:16:47  10 of 10 START test not_null_hesidw_fact_category_edition_joined_test_taker_key [RUN]
+08:16:47  8 of 10 PASS not_null_hesidw_fact_category_edition_joined_edition_key .......... [PASS in 0.27s]
+08:16:47  7 of 10 PASS not_null_hesidw_fact_category_edition_joined_delivery_key ......... [PASS in 0.28s]
+08:16:47  10 of 10 PASS not_null_hesidw_fact_category_edition_joined_test_taker_key ...... [PASS in 0.22s]
+08:16:47  9 of 10 PASS not_null_hesidw_fact_category_edition_joined_program_key .......... [PASS in 0.51s]
+08:16:47  Finished running 1 table model, 5 data tests, 4 view models in 0 hours 0 minutes and 4.13 seconds (4.13s).
+08:16:47  Completed successfully
+08:16:47  Done. PASS=10 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=10
 ```
-## Run Fivetran transformation and check Snowflake
 
-Fivetran > Transformations > dbt_project_1_cloud_job
-
-## Check Snowflake
-
-Check Snowflake to see the “DIMDELIVERY_DBT_FIVETRAN_1” table created. The table is the same name as the “dimDelivery_DBT_FiveTran_1.sql” dbt model above.
 
 
