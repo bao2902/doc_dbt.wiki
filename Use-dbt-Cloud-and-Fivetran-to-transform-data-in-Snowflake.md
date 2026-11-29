@@ -169,7 +169,7 @@ Orchestration > Jobs
 * **Invoke `dbt deps`:** 5s (Success)
 * **Invoke `dbt build`:** 16s (Success)
 
-# Use Fivetran Cloud to orchestrate dbt job
+# Use Fivetran to orchestrate dbt Cloud job
 
 ## Add dbt Cloud project to Fivetran
 
@@ -190,7 +190,7 @@ Fivetran > Transformations > Manage Projects > dbt Cloud
 * Account: Bao's dbt Cloud Account (70471823518542)
 * Project: Project_1 (70471823535432)
 
-## Add transformation to orchestrate dbt job
+## Add Fivetran transformation to orchestrate dbt Cloud job
 
 Fivetran > Transformations > Add transformation
 
@@ -201,7 +201,7 @@ Orchestrate job > dbt_project_1_cloud_job (dbt job create above)
 
 * Transformation name: dbt_project_1_cloud_job
 
-## Run Fivetran transformation with dbt Cloud job
+## Run Fivetran transformation to trigger dbt Cloud job
 
 ### Execution Overview
 
