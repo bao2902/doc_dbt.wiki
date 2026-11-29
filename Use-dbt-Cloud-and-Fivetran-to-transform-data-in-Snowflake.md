@@ -168,7 +168,6 @@ Orchestration > Jobs
 * **Create profile from connection `SnowflakeConnection`:** 0s (Success)
 * **Invoke `dbt deps`:** 5s (Success)
 * **Invoke `dbt build`:** 16s (Success)
-```
 
 # Use Fivetran Cloud to orchestrate dbt job
 
